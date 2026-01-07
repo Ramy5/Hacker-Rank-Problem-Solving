@@ -6,26 +6,24 @@
  */
 
 function miniMaxSum(arr) {
-  const maxNum = Math.max(...arr);
-  const minNum = Math.min(...arr);
+  let minNum = arr[0];
+  let maxNum = arr[0];
+  let totalSum = 0;
 
-  if (maxNum === minNum) {
-    arr[0] = 0;
-    const total = arr.reduce((acc, curr) => acc + curr, 0);
-    console.log(total + ' ' + total);
-    return;
+  for (let i = 0; i < arr.length; i++) {
+    const num = arr[i];
+
+    totalSum += num;
+
+    if (num < minNum) minNum = num;
+    if (num > maxNum) maxNum = num;
   }
 
-  const totalMin = arr
-    .filter((num) => num !== maxNum)
-    .reduce((acc, curr) => acc + curr, 0);
+  const minSum = totalSum - maxNum;
+  const maxSum = totalSum - minNum;
 
-  const totalMax = arr
-    .filter((num) => num !== minNum)
-    .reduce((acc, curr) => acc + curr, 0);
-
-  console.log(totalMin + ' ' + totalMax);
+  console.log(`${minSum} ${maxSum}`);
 }
 
-miniMaxSum([5, 5, 5, 5, 5]);
-miniMaxSum([1, 2, 3, 4, 5]);
+miniMaxSum([5, 5, 5, 5, 5]); // 20 20
+miniMaxSum([1, 2, 3, 4, 5]); // 10 14
